@@ -283,6 +283,7 @@ details li { margin-bottom: 6px; }
 [data-theme="light"] .wip { color: #8A5A00; background: rgba(231, 176, 75, .2); }
 .card-tags { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .building { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.more > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .more-title { font-family: var(--display); font-size: 1.25rem; margin: 52px 0 18px; }
 .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
@@ -308,6 +309,11 @@ details li { margin-bottom: 6px; }
 .interest .chips { margin: 0; }
 .todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: .95rem; }
 .todo li { position: relative; padding-left: 28px; }
+.todo li.done { color: var(--muted); }
+.todo li.done::after { content: ""; position: absolute; left: 5px; top: 6px; width: 5px; height: 9px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.todo li.done::before { background: var(--accent); }
+.todo .cat { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; padding-left: 0; }
+.todo li.cat::before { display: none; }
 .todo li::before { content: ""; position: absolute; left: 0; top: 4px; width: 15px; height: 15px; border: 2px solid var(--accent); border-radius: 4px; }
 
 /* Skills + education */
@@ -526,15 +532,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="board-head"><h2>At a glance</h2><span>From internships and projects</span></div>
         <div class="kpis">
           <div class="kpi"><b>40+</b><span>datasets in automated reporting at Dottir Labs</span></div>
-          <div class="kpi"><b>24,350</b><span>recipient profiles built from 65,002 grant records</span></div>
+          <div class="kpi"><b>$0.52M</b><span>inventory freed up with no drop in service, in a retail supply chain model</span></div>
         </div>
         <div class="finding">
-          <p class="bars-title">One finding from the CRM segmentation</p>
+          <p class="bars-title">One finding from the loan origination study</p>
           <div class="split">
-            <div class="split-row"><span class="lbl">Recipients</span><div class="stack"><div class="seg" style="--w:19%">19%</div></div></div>
-            <div class="split-row"><span class="lbl">Funding</span><div class="stack"><div class="seg" style="--w:74%">74%</div></div></div>
+            <div class="split-row"><span class="lbl">Called</span><div class="stack"><div class="seg" style="--w:58.9%">58.9%</div></div></div>
+            <div class="split-row"><span class="lbl">Not called</span><div class="stack"><div class="seg" style="--w:61.2%">61.2%</div></div></div>
           </div>
-          <p class="board-note">The top segment was 19% of recipients but received 74% of funding.</p>
+          <p class="board-note">Of loan offers still unanswered at day 7, the share customers later returned. The follow-up call made no difference, which kept the budget away from the wrong fix.</p>
         </div>
       </div>
     </div>
@@ -547,7 +553,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="about reveal">
         <div>
           <p>I started in operations and supply chain, then went deep on statistics and modeling. Most of my work sits between the two: taking messy operational data, getting it right, and turning it into something a team can plan around.</p>
-          <p>That has meant forecasting daily demand for staffing decisions, mapping alternate shipping routes and measuring the trade impact of the Suez Canal blockage, building a SQL data warehouse so reporting stops double-counting, segmenting 24,000+ grant recipients so an outreach team knows where to start, and diagnosing why a service desk misses SLA, then building the business case to fix it.</p>
+          <p>That has meant mapping alternate shipping routes and measuring the trade impact of the Suez Canal blockage, finding why a lender loses loan applicants and designing the fix, freeing up retail inventory without hurting service, segmenting 24,000+ grant recipients so an outreach team knows where to start, and diagnosing why a service desk misses SLA, then building the business case to fix it.</p>
           <p>On more than one project, the most useful thing I found was a bug in the data, not a pattern in it. Checking the data before trusting the result is the habit I bring to every team.</p>
         </div>
         <div class="toolbox">
@@ -667,39 +673,111 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <!-- ================= PROJECTS ================= -->
   <section id="projects" aria-labelledby="proj-h">
     <div class="wrap">
-      <div class="head reveal"><h2 id="proj-h">Projects</h2><p>Three featured projects closest to business operations, process improvement, and BI work, then four more on forecasting, data modeling, and machine learning.</p></div>
+      <div class="head reveal"><h2 id="proj-h">Projects</h2><p>Featured first: one project each for business analysis, functional consulting, and supply chain. Then three more on BI, process improvement, and customer segmentation.</p></div>
 
       <div class="featured">
         <article class="card reveal">
-          <div class="card-top"><span>2026</span><span class="card-tags"><span class="wip">In progress</span><span class="tag">Sales ops &amp; QC</span></span></div>
-          <h3>Field Force Incentive Compensation Engine</h3>
-          <p>Automates a quarterly pharma sales incentive cycle end to end, from raw feeds through a quality-control gate and payout calculation to an independently reconciled payout file and field scorecard.</p>
-          <ul class="chips"><li>SQL (DuckDB)</li><li>Python</li><li>Excel</li></ul>
+          <div class="card-top"><span>2026</span><span class="tag">Business analysis</span></div>
+          <h3>Loan Origination Process Improvement</h3>
+          <p>A full business analyst engagement on a real event log of 31,509 loan applications: process mining, root cause, a redesigned process, requirements, and a costed business case.</p>
+          <ul class="chips"><li>Process mining</li><li>BPMN</li><li>Jira</li><li>Power BI</li><li>Excel</li></ul>
           <details>
-            <summary>How I'm building it</summary>
+            <summary>How I built it</summary>
             <ul>
-              <li>Wrote the payout rules once in SQL, as four layers of views (staging, eligibility, payout, scorecard).</li>
-              <li>Built 16 quality-control checks in two gates; the payout file releases only with zero open blockers.</li>
-              <li>Priced every correction in dollars with a QC waterfall, so each fix shows its impact and the reps affected.</li>
-              <li>Reconciled three ways: the SQL engine, a pandas shadow calculation, and an Excel formula workbook.</li>
+              <li>Mined 1.2 million events to baseline the funnel, waiting time, rework, and hand-offs, and tested six hypotheses.</li>
+              <li>Found the main loss point: 7,934 applications auto-cancelled 30 days after the offer, while the single follow-up call made no measurable difference.</li>
+              <li>Wrote 30 functional and 15 non-functional requirements, then 44 user stories and 36 UAT test cases, all traced.</li>
+              <li>Built an Excel benefits model with NPV, ROI, and sensitivity, plus a change and training plan.</li>
             </ul>
-            <p class="team">All data is synthetic, generated by a seeded script with realistic errors planted on purpose.</p>
+            <p class="team">Fictional client, real BPI Challenge 2017 event log. Stakeholder interviews were simulated and checked against the data.</p>
           </details>
           <div class="metrics">
-            <div><b>$41.6K</b><span>overpayments prevented</span></div>
-            <div><b>121/121</b><span>reps reconciled to the cent</span></div>
-            <div><b>16</b><span>QC checks</span></div>
+            <div><b>31,509</b><span>loan applications</span></div>
+            <div><b>100%</b><span>requirements traced to tests</span></div>
+            <div><b>€717K</b><span>base-case value a year</span></div>
           </div>
-          <a class="repo-link" href="https://github.com/QuietSignal-hub/Sales-incentive-payout-automation" target="_blank" rel="noopener">View repository</a>
+          <a class="repo-link" href="https://github.com/QuietSignal-hub/BA-loan-origination" target="_blank" rel="noopener">View repository</a>
         </article>
 
         <article class="card reveal">
-          <div class="card-top"><span>2026</span><span class="card-tags"><span class="wip">In progress</span><span class="tag">Process improvement</span></span></div>
+          <div class="card-top"><span>2026</span><span class="tag">Functional consulting</span></div>
+          <h3>ClauseFlow Review: AI Contract Review</h3>
+          <p>A simulated contract lifecycle management (CLM) rollout: an app that checks supplier contracts against a clause playbook and routes risky ones for review. The AI suggests; a person decides.</p>
+          <ul class="chips"><li>Python</li><li>React</li><li>Claude on Bedrock</li></ul>
+          <details>
+            <summary>How I built it</summary>
+            <ul>
+              <li>Ran discovery like a functional consultant: personas, SIPOC, RACI, as-is and to-be swim lanes, and a BRD with a traceability matrix.</li>
+              <li>Every clause the AI flags is quoted word for word and checked against the contract, so it cannot invent text.</li>
+              <li>Reviewers accept, override with a reason, or escalate each flag, and every step goes to an append-only audit log.</li>
+              <li>Wrote the go-live pack: UAT scripts, a training guide, a go-live checklist, and a RAID log.</li>
+            </ul>
+            <p class="team">Built and tested locally; the cloud services are not yet running live. Contracts are synthetic or from the public CUAD dataset.</p>
+          </details>
+          <div class="metrics">
+            <div><b>10</b><span>clause types reviewed</span></div>
+            <div><b>206</b><span>automated tests</span></div>
+            <div><b>4</b><span>user roles</span></div>
+          </div>
+          <a class="repo-link" href="https://github.com/QuietSignal-hub/clauseflow-review" target="_blank" rel="noopener">View repository</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span>2026</span><span class="tag">Supply chain</span></div>
+          <h3>Retail Demand Forecasting &amp; Inventory Optimization</h3>
+          <p>Supply chain planning on real Walmart M5 demand for a fictional retailer, taken from forecast to inventory policy to working capital to an S&amp;OP decision.</p>
+          <ul class="chips"><li>Python</li><li>SQL (DuckDB)</li><li>LightGBM</li><li>PuLP</li></ul>
+          <details>
+            <summary>How I built it</summary>
+            <ul>
+              <li>Chose a forecasting method per segment, cutting weekly forecast error from 25.1% to 21.8%.</li>
+              <li>Sized safety stock from forecast error and replayed every policy day by day: fill rate rose from 95.3% to 98.8% on about the same inventory.</li>
+              <li>Optimized stock across 9,103 item and DC pairs to release $0.52M (43%) at today’s fill rate.</li>
+              <li>Tested DC capacity through peak and flagged a Midwest DC running at 99% utilization for S&amp;OP.</li>
+            </ul>
+            <p class="team">Every result is scored on a year the models never saw. The retailer is fictional; the demand data is real.</p>
+          </details>
+          <div class="metrics">
+            <div><b>98.8%</b><span>fill rate, up from 95.3%</span></div>
+            <div><b>$0.52M</b><span>inventory released</span></div>
+            <div><b>−13%</b><span>forecast error</span></div>
+          </div>
+          <a class="repo-link" href="https://github.com/QuietSignal-hub/Retail-forecast-inventory" target="_blank" rel="noopener">View repository</a>
+        </article>
+      </div>
+
+      <h3 class="more-title reveal">More business &amp; BI work</h3>
+      <div class="featured">
+        <article class="card reveal">
+          <div class="card-top"><span>2026</span><span class="tag">BI &amp; dashboards</span></div>
+          <h3>Pharma Incentive Compensation Analytics</h3>
+          <p>A year-end review of a pharma sales force’s incentive plan and a redesign for 2025, built on 1.35 million rows of real CMS Medicare Part D data with a synthetic sales force.</p>
+          <ul class="chips"><li>Power BI</li><li>DAX</li><li>Python</li></ul>
+          <details>
+            <summary>How I built it</summary>
+            <ul>
+              <li>Showed the 2024 plan paid every rep: top-quartile reps earned only 1.41× the bottom quartile.</li>
+              <li>Traced $91K of misallocated pay to eight mis-set quotas.</li>
+              <li>Modeled a 2025 redesign that lifts pay differentiation to 2.07× at 102.8% of budget.</li>
+              <li>Built a semantic model with 119 DAX measures and row-level security, reconciled to a Python payout engine.</li>
+            </ul>
+            <p class="team">Real CMS prescribing data; the sales force, quotas, and payouts are synthetic.</p>
+          </details>
+          <div class="metrics">
+            <div><b>1.35M</b><span>rows of real CMS data</span></div>
+            <div><b>119</b><span>DAX measures</span></div>
+            <div><b>$91K</b><span>misallocated pay found</span></div>
+          </div>
+          <a class="repo-link" href="https://github.com/QuietSignal-hub/pharma-ic-powerbi" target="_blank" rel="noopener">View repository</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span>2026</span><span class="card-tags"><span class="tag">Process improvement</span></span></div>
           <h3>Service Operations Diagnostic &amp; Transformation</h3>
           <p>A consulting-style case study on getting a support desk back on SLA, from baseline and root-cause diagnosis to process redesign and an executive readout. Built on a real, anonymized ServiceNow log.</p>
           <ul class="chips"><li>Excel</li><li>Python</li><li>SIPOC &amp; RACI</li></ul>
           <details>
-            <summary>How I'm building it</summary>
+            <summary>How I built it</summary>
             <ul>
               <li>Baselined the desk at 63.4% SLA attainment across 24,918 incidents and 141,712 events.</li>
               <li>Tested five starting hypotheses and found SLA falls from 78% with no reassignment to 19% after four or more.</li>
@@ -739,92 +817,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <a class="repo-link" href="https://github.com/QuietSignal-hub/crm-rfm-segmentation" target="_blank" rel="noopener">View repository</a>
         </article>
       </div>
-
-      <h3 class="more-title reveal">More projects</h3>
-      <div class="more">
-        <article class="card reveal">
-          <div class="card-top"><span>October 2025</span><span class="tag">Forecasting</span></div>
-          <h3>Operational Forecasting of Daily Demand, San Francisco</h3>
-          <p>Forecast daily operational volume from administrative records so district teams could plan short-term staffing and scheduling.</p>
-          <ul class="chips"><li>Python</li><li>scikit-learn</li><li>pandas</li></ul>
-          <details>
-            <summary>How I built it</summary>
-            <ul>
-              <li>Rebuilt timestamps and mapped district codes to turn 905K+ raw records into a clean operational dataset.</li>
-              <li>Built a lagged regression forecaster for daily counts.</li>
-              <li>Modeled search likelihood with logistic regression (test ROC-AUC 0.765) and multiclass outcomes with a random forest.</li>
-              <li>Put one-hot encoding, median imputation, and QA checks into reproducible pipelines.</li>
-            </ul>
-          </details>
-          <div class="metrics">
-            <div><b>905K+</b><span>records</span></div>
-            <div><b>28</b><span>MAE, daily counts</span></div>
-            <div><b>35</b><span>RMSE</span></div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-top"><span>November 2025</span><span class="tag">SQL &amp; data modeling</span></div>
-          <h3>Pharmacy Claims Data Warehouse &amp; Reporting</h3>
-          <p>Designed a MySQL dimensional model for raw pharmacy claims and wrote the reporting queries that run on top of it.</p>
-          <ul class="chips"><li>MySQL</li><li>CTEs</li><li>Window functions</li></ul>
-          <details>
-            <summary>How I built it</summary>
-            <ul>
-              <li>Normalized raw claims data to third normal form (3NF) with primary and foreign keys and referential-integrity rules.</li>
-              <li>Wrote SQL reporting on drug utilization, cost by age segment, and latest fill per member.</li>
-              <li>Found and fixed empty fill records that were inflating utilization counts.</li>
-            </ul>
-          </details>
-          <div class="metrics">
-            <div><b>1</b><span>fact table</span></div>
-            <div><b>4</b><span>dimension tables</span></div>
-            <div><b>3NF</b><span>normalized</span></div>
-          </div>
-          <a class="repo-link" href="https://github.com/QuietSignal-hub/pharmacy-claims-data-warehouse" target="_blank" rel="noopener">View repository</a>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-top"><span>October 2025</span><span class="tag">Machine learning</span></div>
-          <h3>Predictive Modeling of Stop Outcomes, Saint Paul, MN</h3>
-          <p>Compared four classifiers on 675,156 records and used SMOTE for class imbalance so the model caught rare outcomes, not just common ones.</p>
-          <ul class="chips"><li>Python</li><li>XGBoost</li><li>SMOTE</li></ul>
-          <details>
-            <summary>How I built it</summary>
-            <ul>
-              <li>Engineered time and demographic features in pandas and NumPy.</li>
-              <li>Built and compared logistic regression, random forest, XGBoost, and a stacked ensemble (MLP and XGBoost with a logistic regression meta-learner).</li>
-              <li>Explained model behavior with feature importance and confusion matrices in Matplotlib and Seaborn.</li>
-            </ul>
-          </details>
-          <div class="metrics">
-            <div><b>0.943</b><span>ROC-AUC</span></div>
-            <div><b>0.945</b><span>accuracy</span></div>
-            <div><b>0.77</b><span>minority recall</span></div>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-top"><span>Graduate team project</span><span class="tag">Machine learning</span></div>
-          <h3>Traffic Crash Injury Prediction &amp; Crash Archetypes</h3>
-          <p>Predicted crash injury severity and grouped recurring high-risk patterns into archetypes by time, location, and conditions. Along the way I caught a capitalization bug that had split five severity levels into ten classes.</p>
-          <details>
-            <summary>My part of the work</summary>
-            <ul>
-              <li>Removed outliers with the IQR method, from 195,092 to 182,237 rows.</li>
-              <li>Ran the exploratory analysis and built the SVM classifier and K-means clustering.</li>
-              <li>Fixed the severity-label inconsistency before modeling.</li>
-            </ul>
-            <p class="team">Team project. Teammates built the gradient-boosting models.</p>
-          </details>
-          <div class="metrics">
-            <div><b>182K</b><span>clean rows</span></div>
-            <div><b>10 to 5</b><span>severity classes fixed</span></div>
-            <div><b>SVM</b><span>plus K-means</span></div>
-          </div>
-          <a class="repo-link" href="https://github.com/QuietSignal-hub/Traffic-Crash-Analysis-ML" target="_blank" rel="noopener">View repository</a>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -839,9 +831,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <!-- ================= COMMUNITY & INTERESTS ================= -->
   <section id="community" aria-labelledby="comm-h">
     <div class="wrap">
-      <div class="head reveal"><h2 id="comm-h">Community &amp; interests</h2><p>Hackathons, meetups, and what I'm learning next.</p></div>
+      <div class="head reveal"><h2 id="comm-h">Community &amp; interests</h2><p>Courses, hackathons, meetups, and what I'm learning next.</p></div>
       <div class="community">
         <ul class="events reveal">
+          <li class="event">
+            <span class="date">January 2027</span>
+            <div><h3>MIT IAP 2027: Governing AI’s Energy and Climate Impacts</h3><p>Accepted to the in-person course on AI’s energy use and climate impact, and the law, policy, and governance frameworks around it.</p></div>
+          </li>
           <li class="event">
             <span class="date">March 2026</span>
             <div><h3>MIT Hacking Medicine GrandHack 2026</h3><p>Participant, Portable Health track.</p></div>
@@ -865,12 +861,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
             <ul class="chips"><li>Music</li><li>Movies</li><li>Reading</li><li>Sports</li></ul>
           </div>
           <div class="interest">
-            <h3>Currently learning</h3>
+            <h3>Always learning</h3>
             <ul class="todo">
-              <li>Building an AI agent for data analysis (text-to-SQL)</li>
-              <li>Power BI DAX, working toward the PL-300 certification</li>
-              <li>A/B testing and experimentation</li>
-              <li>A first Kaggle competition submission</li>
+              <li class="cat">Recently picked up</li>
+              <li class="done">Power BI DAX: 119 measures in a full semantic model</li>
+              <li class="done">Building end-to-end projects with Claude Code</li>
+              <li class="cat">Certifications</li>
+              <li>Google Cloud Data Analytics Certificate</li>
+              <li>Microsoft PL-300 (Power BI Data Analyst)</li>
+              <li class="cat">AI &amp; cloud</li>
+              <li>AI governance at MIT IAP, January 2027</li>
+              <li>LLM apps and AI agents</li>
+              <li>Cloud fundamentals on GCP, AWS, and Azure</li>
+              <li class="cat">Business</li>
+              <li>A/B testing and experiment design</li>
+              <li>Consulting skills: structuring problems and executive storytelling</li>
             </ul>
           </div>
         </div>
